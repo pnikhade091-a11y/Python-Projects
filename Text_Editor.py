@@ -1,0 +1,44 @@
+# ---- Text Editor ----
+
+import tkinter as tk
+from tkinter import filedialog, messagebox
+
+def new_file():
+    text.delete(1.0, tk.END)
+
+def open_file():
+    file_path = filedialog.askopenfilename(defaultextension=".txt", filetypes=[("Text Files", "*.txt"),
+                                                                                 ("All Files", "*.*")])
+    if file_path:
+        with open(file_path, "r") as file:
+            text.delete(1.0, tk.END)
+            text.insert(tk.END, file.read())
+
+
+def save_file():
+    file_path = filedialog.asksaveasfilename(defaultextension=".txt", filetypes=[("Text Files", "*.txt"),
+                                                                                   ("All Files", "*.*")])
+    if file_path:
+        with open(file_path, "w") as file:
+            file.write(text.get(1.0, tk.END))
+            messagebox.showinfo("Save File", "File saved successfully!")
+
+root = tk.Tk()
+root.title("My Text Editor")
+root.geometry("800x600")
+
+home = tk.Menu(root)
+root.config(menu=home)
+files = tk.Menu(home, tearoff=0)
+
+home.add_cascade(label="File", menu=files)
+files.add_command(label="New", command=new_file)
+files.add_command(label="Open", command=open_file)
+files.add_command(label="Save", command=save_file)
+files.add_separator()
+files.add_command(label="Exit", command=root.quit)
+
+text = tk.Text(root, wrap=tk.WORD, font=("Arial", 12))
+text.pack(expand=True, fill='both')
+
+root.mainloop()
